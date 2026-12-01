@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Morning Glory Secondary School | Attendance Verification</title>
+    <style>
+      :root {
+        --primary: #1c7c54;
+        --primary-dark: #125d3d;
+        --secondary: #f6d365;
+        --accent: #ff8a5b;
+        --bg: #f3f7f4;
+        --card: #ffffff;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --shadow: 0 10px 30px rgba(20, 53, 38, 0.12);
+      }
+
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg, #edf9f3 0%, #eef3ff 100%);
+        color: var(--text);
+      }
+
+      a { text-decoration: none; }
+
+      .container {
+        width: min(1200px, 92%);
+        margin: 0 auto;
+      }
+
+      .topbar {
+        background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+        color: white;
+        padding: 14px 0;
+        box-shadow: var(--shadow);
+      }
+
+      .topbar .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .logo {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 255, 255, 0.18);
+        border: 2px solid rgba(255,255,255,0.35);
+        font-size: 1.4rem;
+        font-weight: 700;
+      }
+
+      .brand h1 {
+        margin: 0;
+        font-size: clamp(1.2rem, 2vw, 2rem);
+      }
+
+      .brand small {
+        display: block;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.8);
+      }
+
+      nav ul {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        flex-wrap: wrap;
+      }
+
+      nav a {
+        color: white;
+        font-weight: 600;
+        opacity: 0.9;
+      }
+
+      nav a:hover { opacity: 1; }
+
+      main {
+        padding: 34px 0 60px;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, rgba(28,124,84,0.95), rgba(93, 151, 101, 0.85));
+        border-radius: 24px;
+        color: #fff;
+        padding: 40px 36px;
+        display: grid;
+        grid-template-columns: 1.4fr 0.9fr;
+        gap: 28px;
+        box-shadow: var(--shadow);
+      }
+
+      .hero-content h2 {
+        margin: 0 0 12px;
+        font-size: clamp(2rem, 3vw, 3rem);
+      }
+
+      .hero-content p {
+        margin: 0 0 22px;
+        line-height: 1.7;
+        color: rgba(255,255,255,0.9);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .btn {
+        appearance: none;
+        border: none;
+        background: var(--secondary);
+        color: #1a1a1a;
+        border-radius: 12px;
+        padding: 12px 20px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: 0 8px 20px rgba(246,211,101,0.28);
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn.secondary {
+        background: rgba(255,255,255,0.12);
+        color: white;
+        border: 1px solid rgba(255,255,255,0.3);
+        box-shadow: none;
+      }
+
+      .stats-panel {
+        background: rgba(255,255,255,0.12);
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 18px;
+        padding: 18px;
+        backdrop-filter: blur(8px);
+      }
+
+      .stats-panel h3 {
+        margin: 0 0 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 0.8rem;
+        color: rgba(255,255,255,0.8);
+      }
+
+      .mini-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(90px, 1fr));
+        gap: 14px;
+      }
+
+      .mini-box {
+        background: rgba(255,255,255,0.08);
+        border-radius: 14px;
+        padding: 14px 12px;
+      }
+
+      .mini-box strong {
+        display: block;
+        font-size: 1.6rem;
+        margin-bottom: 6px;
+      }
+
+      .mini-box span {
+        font-size: 0.8rem;
+        color: rgba(255,255,255,0.8);
+      }
+
+      .dashboard {
+        margin-top: 30px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(180px, 1fr));
+        gap: 18px;
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 22px 18px;
+      }
+
+      .metric {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .metric .icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        font-size: 1.3rem;
+        font-weight: 700;
+      }
+
+      .metric .value {
+        font-size: 2rem;
+        font-weight: 700;
+      }
+
+      .metric .label {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .metric.total .icon { background: rgba(28,124,84,0.14); color: var(--primary); }
+      .metric.present .icon { background: rgba(34,197,94,0.12); color: var(--success); }
+      .metric.absent .icon { background: rgba(239,68,68,0.12); color: var(--danger); }
+      .metric.late .icon { background: rgba(245,158,11,0.14); color: var(--warning); }
+
+      .content-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 28px;
+        margin-top: 30px;
+      }
+
+      .panel {
+        background: var(--card);
+        border-radius: 22px;
+        box-shadow: var(--shadow);
+        padding: 24px;
+      }
+
+      .panel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+
+      .panel-header h3 {
+        margin: 0;
+        font-size: 1.5rem;
+      }
+
+      .filters {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(150px, 1fr));
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      label {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      input, select, button {
+        font: inherit;
+      }
+
+      input[type="date"],
+      select,
+      input[type="search"] {
+        width: 100%;
+        border: 1px solid #dbe4dd;
+        background: #f9fbfa;
+        border-radius: 12px;
+        padding: 12px 14px;
+        color: var(--text);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 16px;
+      }
+
+      thead th {
+        text-align: left;
+        background: #edf6f1;
+        color: var(--primary-dark);
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 14px 12px;
+      }
+
+      tbody td {
+        padding: 14px 12px;
+        border-top: 1px solid #edf1ee;
+        vertical-align: middle;
+      }
+
+      tbody tr:hover { background: #fafcfb; }
+
+      .student-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #d7f3e7, #bfe3d1);
+        color: var(--primary-dark);
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+      }
+
+      .student-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .student-meta span {
+        color: var(--muted);
+        font-size: 0.75rem;
+      }
+
+      .status-select {
+        border-radius: 10px;
+        padding: 9px 10px;
+        border: 1px solid #dfe7e2;
+        background: white;
+      }
+
+      .verify-btn {
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 9px 12px;
+        cursor: pointer;
+        min-width: 90px;
+      }
+
+      .verify-btn:hover {
+        background: var(--primary-dark);
+      }
+
+      .verification-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .verification-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        background: #f6faf7;
+        border: 1px solid #e5eee8;
+        border-radius: 12px;
+        padding: 12px 14px;
+      }
+
+      .verification-list strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .verification-list small {
+        color: var(--muted);
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+
+      .badge.present { background: rgba(34,197,94,0.12); color: var(--success); }
+      .badge.absent { background: rgba(239,68,68,0.12); color: var(--danger); }
+      .badge.late { background: rgba(245,158,11,0.12); color: var(--warning); }
+      .badge.verified { background: rgba(28,124,84,0.12); color: var(--primary-dark); }
+
+      .side-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .status-box {
+        display: grid;
+        gap: 12px;
+      }
+
+      .quick-message {
+        margin-top: 18px;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: #f0fdf4;
+        color: var(--primary-dark);
+        border: 1px solid #d6f6dd;
+        font-weight: 600;
+        display: none;
+      }
+
+      .quick-message.show { display: block; }
+
+      @media (max-width: 900px) {
+        .hero,
+        .content-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .dashboard {
+          grid-template-columns: repeat(2, minmax(180px, 1fr));
+        }
+      }
+
+      @media (max-width: 640px) {
+        .topbar .container,
+        .panel-header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .dashboard,
+        .filters,
+        .mini-stats {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          padding: 28px 18px;
+        }
+
+        .panel {
+          padding: 18px;
+        }
+
+        table, thead, tbody, th, td, tr {
+          display: block;
+        }
+
+        thead {
+          display: none;
+        }
+
+        tbody tr {
+          margin-bottom: 16px;
+          border: 1px solid #edf1ee;
+          border-radius: 12px;
+          padding: 12px;
+        }
+
+        tbody td {
+          border: none;
+          padding: 8px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container">
+        <div class="brand" aria-label="School Branding">
+          <div class="logo">M</div>
+          <div>
+            <small>School Portal</small>
+            <h1>Morning Glory Secondary School</h1>
+          </div>
+        </div>
+
+        <nav aria-label="Main navigation">
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#attendance">Attendance</a></li>
+            <li><a href="#verification">Verification</a></li>
+            <li><a href="#reports">Reports</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="home" class="container">
+      <section class="hero" aria-label="School attendance overview">
+        <div class="hero-content">
+          <h2>Attendance Verification Dashboard</h2>
+          <p>
+            Keep track of Class 8 learners, confirm attendance status, and verify daily records with speed,
+            accuracy, and confidence for a secure school environment.
+          </p>
+          <div class="hero-actions">
+            <button class="btn" type="button" onclick="saveAttendance()">Submit Attendance</button>
+            <button class="btn secondary" type="button" onclick="resetAttendance()">Reset Records</button>
+          </div>
+        </div>
+
+        <aside class="stats-panel" aria-label="Quick statistics">
+          <h3>Today's Snapshot</h3>
+          <div class="mini-stats">
+            <div class="mini-box">
+              <strong id="mini-total">0</strong>
+              <span>Students</span>
+            </div>
+            <div class="mini-box">
+              <strong id="mini-present">0</strong>
+              <span>Present</span>
+            </div>
+            <div class="mini-box">
+              <strong id="mini-late">0</strong>
+              <span>Late</span>
+            </div>
+            <div class="mini-box">
+              <strong id="mini-verified">0</strong>
+              <span>Verified</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="dashboard" aria-label="Summary metrics">
+        <article class="card metric total">
+          <div>
+            <div class="label">Total Students</div>
+            <div class="value" id="totalStudents">0</div>
+          </div>
+          <div class="icon">#</div>
+        </article>
+
+        <article class="card metric present">
+          <div>
+            <div class="label">Present</div>
+            <div class="value" id="presentCount">0</div>
+          </div>
+          <div class="icon">✓</div>
+        </article>
+
+        <article class="card metric absent">
+          <div>
+            <div class="label">Absent</div>
+            <div class="value" id="absentCount">0</div>
+          </div>
+          <div class="icon">✕</div>
+        </article>
+
+        <article class="card metric late">
+          <div>
+            <div class="label">Late</div>
+            <div class="value" id="lateCount">0</div>
+          </div>
+          <div class="icon">!</div>
+        </article>
+      </section>
+
+      <section class="content-grid" id="attendance">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Class 8 Attendance Register</h3>
+            <div class="badge verified">Class 8A</div>
+          </div>
+
+          <div class="filters">
+            <div class="field">
+              <label for="classSelect">Class</label>
+              <select id="classSelect">
+                <option>Class 8A</option>
+                <option>Class 8B</option>
+                <option>Class 8C</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="attendanceDate">Date</label>
+              <input id="attendanceDate" type="date" />
+            </div>
+
+            <div class="field">
+              <label for="searchStudent">Search Student</label>
+              <input id="searchStudent" type="search" placeholder="Search by name or ID" />
+            </div>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table aria-label="Student attendance register">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Student</th>
+                  <th>Gender</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="rosterBody"></tbody>
+            </table>
+          </div>
+
+          <div id="message" class="quick-message" aria-live="polite"></div>
+        </div>
+
+        <aside class="side-stack" id="verification">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Verification</h3>
+              <button class="btn" type="button" onclick="verifyAll()">Verify All</button>
+            </div>
+
+            <div class="status-box">
+              <ul id="verificationList" class="verification-list" aria-live="polite"></ul>
+            </div>
+          </div>
+
+          <div class="panel" id="reports">
+            <div class="panel-header">
+              <h3>Attendance Notes</h3>
+            </div>
+
+            <div class="status-box">
+              <div class="badge present">Present: students in class</div>
+              <div class="badge absent">Absent: not in school</div>
+              <div class="badge late">Late: arrived after gate time</div>
+              <div class="badge verified">Verified: checked by teacher</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script>
+      const students = [
+        { id: 'MG-801', name: 'Anisha Bhatt', gender: 'Female' },
+        { id: 'MG-802', name: 'Biraj khadka', gender: 'Male' },
+        { id: 'MG-803', name: 'Aakriti Giri', gender: 'Female' },
+        { id: 'MG-804', name: 'Krish Bhatt', gender: 'Male' },
+        { id: 'MG-805', name: 'Janaki Chand', gender: 'Female' },
+        { id: 'MG-806', name: 'Ramit Raule', gender: 'Male' },
+        { id: 'MG-807', name: 'Kamla Auji', gender: 'Female' },
+        { id: 'MG-808', name: 'Herry potter', gender: 'Male' },
+        { id: 'MG-809', name: 'Alisha Chand', gender: 'Female' },
+        { id: 'MG-810', name: 'Nirmal Joshi', gender: 'Male' },
+        { id: 'MG-811', name: 'Dristi Bhatt', gender: 'Female' },
+        { id: 'MG-812', name: 'Kushal Saud', gender: 'Male' }
+      ];
+
+      const state = {
+        attendance: {},
+        verified: []
+      };
+
+      const dateInput = document.getElementById('attendanceDate');
+      const searchInput = document.getElementById('searchStudent');
+      const rosterBody = document.getElementById('rosterBody');
+      const verificationList = document.getElementById('verificationList');
+      const messageBox = document.getElementById('message');
+
+      function initials(name) {
+        return name
+          .split(' ')
+          .map(part => part.charAt(0).toUpperCase())
+          .slice(0, 2)
+          .join('');
+      }
+
+      function renderTable() {
+        const query = searchInput.value.trim().toLowerCase();
+        const filteredStudents = students.filter(student => {
+          return student.name.toLowerCase().includes(query) || student.id.toLowerCase().includes(query);
+        });
+
+        rosterBody.innerHTML = filteredStudents.map((student, index) => {
+          const attendance = state.attendance[student.id] || { status: 'Present' };
+          return `
+            <tr data-id="${student.id}">
+              <td>${index + 1}</td>
+              <td>
+                <div class="student-info">
+                  <div class="avatar">${initials(student.name)}</div>
+                  <div class="student-meta">
+                    <strong>${student.name}</strong>
+                    <span>${student.id}</span>
+                  </div>
+                </div>
+              </td>
+              <td>${student.gender}</td>
+              <td>
+                <select class="status-select" data-student-id="${student.id}" aria-label="Choose attendance status for ${student.name}">
+                  <option value="Present" ${attendance.status === 'Present' ? 'selected' : ''}>Present</option>
+                  <option value="Absent" ${attendance.status === 'Absent' ? 'selected' : ''}>Absent</option>
+                  <option value="Late" ${attendance.status === 'Late' ? 'selected' : ''}>Late</option>
+                  <option value="Excused" ${attendance.status === 'Excused' ? 'selected' : ''}>Excused</option>
+                </select>
+              </td>
+              <td>
+                <button class="verify-btn" type="button" data-verify-id="${student.id}">Verify</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.status-select').forEach(select => {
+          select.addEventListener('change', (event) => {
+            const studentId = event.target.dataset.studentId;
+            const status = event.target.value;
+            state.attendance[studentId] = { status, verified: false };
+            renderSummary();
+            renderVerificationList();
+          });
+        });
+
+        document.querySelectorAll('.verify-btn').forEach(button => {
+          button.addEventListener('click', () => {
+            const studentId = button.dataset.verifyId;
+            if (!state.attendance[studentId]) {
+              state.attendance[studentId] = { status: 'Present', verified: false };
+            }
+            state.attendance[studentId].verified = true;
+            state.verified.push(studentId);
+            renderSummary();
+            renderVerificationList();
+            showMessage('Attendance for the selected student was verified successfully.');
+          });
+        });
+      }
+
+      function renderSummary() {
+        const total = students.length;
+        const present = Object.values(state.attendance).filter(item => item.status === 'Present').length;
+        const absent = Object.values(state.attendance).filter(item => item.status === 'Absent').length;
+        const late = Object.values(state.attendance).filter(item => item.status === 'Late').length;
+        const verified = Object.values(state.attendance).filter(item => item.verified).length;
+
+        document.getElementById('totalStudents').textContent = total;
+        document.getElementById('presentCount').textContent = present;
+        document.getElementById('absentCount').textContent = absent;
+        document.getElementById('lateCount').textContent = late;
+
+        document.getElementById('mini-total').textContent = total;
+        document.getElementById('mini-present').textContent = present;
+        document.getElementById('mini-late').textContent = late;
+        document.getElementById('mini-verified').textContent = verified;
+      }
+
+      function renderVerificationList() {
+        const entries = Object.entries(state.attendance).map(([studentId, item]) => {
+          const student = students.find(person => person.id === studentId);
+          return {
+            studentId,
+            name: student ? student.name : 'Unknown Student',
+            status: item.status,
+            verified: !!item.verified
+          };
+        });
+
+        if (!entries.length) {
+          verificationList.innerHTML = '<li><div><strong>No attendance entries yet</strong><small>Record student status to begin verification.</small></div><span class="badge present">Pending</span></li>';
+          return;
+        }
+
+        verificationList.innerHTML = entries.map(({ studentId, name, status, verified }) => `
+          <li>
+            <div>
+              <strong>${name}</strong>
+              <small>${studentId}</small>
+            </div>
+            <div class="badge ${status.toLowerCase()}">${status}</div>
+            ${verified ? '<span class="badge verified">Verified</span>' : '<span class="badge absent">Awaiting</span>'}
+          </li>
+        `).join('');
+      }
+
+      function saveAttendance() {
+        const selectedClass = document.getElementById('classSelect').value;
+        const selectedDate = dateInput.value || new Date().toISOString().split('T')[0];
+
+        if (!Object.keys(state.attendance).length) {
+          showMessage('Please update at least one student status before submitting.');
+          return;
+        }
+
+        const records = Object.entries(state.attendance).map(([studentId, item]) => ({
+          studentId,
+          studentName: students.find(student => student.id === studentId)?.name || 'Student',
+          status: item.status,
+          className: selectedClass,
+          date: selectedDate,
+          verified: !!item.verified
+        }));
+
+        showMessage(`Attendance for ${selectedClass} on ${selectedDate} has been saved successfully. ${records.length} records submitted.`);
+        renderVerificationList();
+      }
+
+      function verifyAll() {
+        Object.keys(state.attendance).forEach(studentId => {
+          if (!state.attendance[studentId]) return;
+          state.attendance[studentId].verified = true;
+        });
+        renderSummary();
+        renderVerificationList();
+        showMessage('All recorded attendance entries were verified successfully.');
+      }
+
+      function resetAttendance() {
+        state.attendance = {};
+        state.verified = [];
+        renderTable();
+        renderSummary();
+        renderVerificationList();
+        showMessage('All attendance records have been reset.');
+      }
+
+      function showMessage(message) {
+        messageBox.textContent = message;
+        messageBox.classList.add('show');
+        setTimeout(() => {
+          messageBox.classList.remove('show');
+        }, 2600);
+      }
+
+      dateInput.value = new Date().toISOString().split('T')[0];
+      searchInput.addEventListener('input', renderTable);
+      renderTable();
+      renderSummary();
+      renderVerificationList();
+    </script>
+  </body>
+</html>
